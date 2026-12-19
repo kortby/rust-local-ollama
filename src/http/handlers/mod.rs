@@ -1,8 +1,11 @@
+pub mod action_items;
+pub mod chat;
 pub mod dashboard;
+pub mod inkling_organizations;
+pub mod inklings;
 pub mod passwords;
 pub mod profile;
 pub mod registrations;
 pub mod sessions;
 pub mod verification;
 pub mod welcome;
-pub mod chat;

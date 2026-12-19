@@ -27,6 +27,9 @@ export default function Authenticated({ header, children }: PropsWithChildren<{ 
                                 <NavLink href={'/dashboard'} active={url.startsWith('/dashboard')}>
                                     Dashboard
                                 </NavLink>
+                                <NavLink href={'/vault'} active={url.startsWith('/vault')}>
+                                    Vault
+                                </NavLink>
                             </div>
                         </div>
 
@@ -97,6 +100,9 @@ export default function Authenticated({ header, children }: PropsWithChildren<{ 
                     <div className="space-y-1 pb-3 pt-2">
                         <ResponsiveNavLink href={'/dashboard'} active={url.startsWith('/dashboard')}>
                             Dashboard
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink href={'/vault'} active={url.startsWith('/vault')}>
+                            Vault
                         </ResponsiveNavLink>
                     </div>
 

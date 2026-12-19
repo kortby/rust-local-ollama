@@ -1,7 +1,9 @@
 use laravel::auth::Authenticate;
 use laravel::prelude::*;
 
-use crate::http::handlers::{chat, dashboard, profile, welcome};
+use crate::http::handlers::{
+    action_items, chat, dashboard, inkling_organizations, inklings, profile, welcome,
+};
 
 pub fn routes(route: &mut Router) {
     route.get("/", welcome::show);
@@ -12,6 +14,14 @@ pub fn routes(route: &mut Router) {
         .group(|route| {
             route.get("/dashboard", dashboard::show);
             route.post("/chat", chat::store);
+
+            route.get("/vault", inklings::index);
+            route.post("/vault", inklings::store);
+            route.delete("/vault/{inkling}", inklings::destroy);
+            route.post("/vault/{inkling}/organize", inkling_organizations::store);
+
+            route.patch("/action-items/{action_item}", action_items::update);
+            route.delete("/action-items/{action_item}", action_items::destroy);
         });
 
     route.middleware(Authenticate).group(|route| {

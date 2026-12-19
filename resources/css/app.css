@@ -1,0 +1,16 @@
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/forms';
+
+@source '../js';
+@source '../views';
+
+@source not '../../src';
+@source not '../../storage';
+@source not '../../target';
+
+@theme {
+    --font-sans:
+        Figtree, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+}

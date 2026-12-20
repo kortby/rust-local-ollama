@@ -7,5 +7,8 @@ pub mod passwords;
 pub mod profile;
 pub mod registrations;
 pub mod sessions;
+pub mod studio;
+pub mod studio_critiques;
+pub mod studio_rewrites;
 pub mod verification;
 pub mod welcome;

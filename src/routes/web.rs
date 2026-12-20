@@ -2,7 +2,8 @@ use laravel::auth::Authenticate;
 use laravel::prelude::*;
 
 use crate::http::handlers::{
-    action_items, chat, dashboard, inkling_organizations, inklings, profile, welcome,
+    action_items, chat, dashboard, inkling_organizations, inklings, profile, studio,
+    studio_critiques, studio_rewrites, welcome,
 };
 
 pub fn routes(route: &mut Router) {
@@ -19,6 +20,10 @@ pub fn routes(route: &mut Router) {
             route.post("/vault", inklings::store);
             route.delete("/vault/{inkling}", inklings::destroy);
             route.post("/vault/{inkling}/organize", inkling_organizations::store);
+
+            route.get("/studio", studio::show);
+            route.post("/studio/rewrites", studio_rewrites::store);
+            route.post("/studio/critiques", studio_critiques::store);
 
             route.patch("/action-items/{action_item}", action_items::update);
             route.delete("/action-items/{action_item}", action_items::destroy);
